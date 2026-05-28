@@ -1,0 +1,364 @@
+// Hisaab — shared-expense tracker
+// Postgres + Prisma. Money is stored as integer minor units in the
+// expense's native currency; conversion happens only at display time
+// (see lib/fx.ts). Schema is user-scoped so V2-going-public adds zero
+// migrations — every Group has a createdBy + GroupMember rows already.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ── Auth (NextAuth / Auth.js v5 with Prisma adapter) ──────────────
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+// ── App models ────────────────────────────────────────────────────
+model User {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  name            String?
+  image           String?
+  emailVerified   DateTime?
+  displayCurrency String   @default("USD") // ISO 4217; default per onboarding choice
+  onboarded       Boolean  @default(false) // gates the /onboarding redirect
+  theme           String   @default("heritage") // 'heritage' | 'minimal' | 'playful'
+  reminderOptIn   Boolean  @default(true) // weekly outstanding-balance digest
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  accounts        Account[]
+  sessions        Session[]
+  groupMemberships GroupMember[]
+  expensesPaid    Expense[]      @relation("ExpensePayer")
+  expensePayments ExpensePayment[] @relation("ExpensePaymentPayer")
+  expenseShares   ExpenseSplit[]
+  paymentsSent    Payment[]      @relation("PaymentFrom")
+  paymentsRcv     Payment[]      @relation("PaymentTo")
+  activities      Activity[]
+  defaultSplits   DefaultSplit[] @relation("DefaultSplitOwner")
+  defaultSplitsAsFriend DefaultSplit[] @relation("DefaultSplitFriend")
+  groupsCreated   Group[]        @relation("GroupCreator")
+  invitesSent     Invite[]       @relation("InviteSender")
+  friends         Friend[]       @relation("FriendOwner")
+  friendsOf       Friend[]       @relation("FriendOfOwners")
+  pushSubs        PushSubscription[]
+  expenseComments     ExpenseComment[]
+  recurringCreated    RecurringExpense[] @relation("RecurringExpenseCreator")
+  recurringAsPayer    RecurringExpense[] @relation("RecurringExpensePayer")
+  categories          Category[]         @relation("CategoryOwner")
+}
+
+model Group {
+  id             String   @id @default(cuid())
+  name           String
+  baseCurrency   String   @default("USD") // ISO 4217
+  createdById    String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  // Cached output of debt-simplification algorithm; recomputed on every
+  // expense/payment mutation. Shape: Array<{ from: userId, to: userId, amountMinor: int, currency: string }>
+  simplifiedDebt Json?
+
+  createdBy User           @relation("GroupCreator", fields: [createdById], references: [id])
+  members   GroupMember[]
+  expenses  Expense[]
+  payments  Payment[]
+  activities Activity[]
+  invites   Invite[]
+  defaultSplits DefaultSplit[]
+  recurring     RecurringExpense[]
+
+  @@index([createdById])
+}
+
+model GroupMember {
+  groupId  String
+  userId   String
+  joinedAt DateTime @default(now())
+  role     String   @default("member") // 'owner' | 'member'
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, userId])
+  @@index([userId])
+}
+
+model Invite {
+  id        String   @id @default(cuid())
+  groupId   String
+  email     String
+  token     String   @unique
+  invitedById String
+  expiresAt DateTime
+  acceptedAt DateTime?
+  createdAt DateTime @default(now())
+
+  group     Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  invitedBy User  @relation("InviteSender", fields: [invitedById], references: [id])
+
+  @@index([groupId])
+  @@index([email])
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  groupId     String
+  paidById    String
+  description String
+  amountMinor BigInt
+  currency    String   // ISO 4217 — the currency the expense was incurred in
+  category    String   @default("other") // food | transport | lodging | utilities | entertainment | other
+  splitMode   String   @default("equal") // equal | exact | percent | shares
+  occurredAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Reserved hooks for V2 features (kept nullable so adding them is non-breaking)
+  source     String   @default("manual") // manual | imported (Plaid)
+  receiptUrl String?
+  items      Json?    // line items from receipt OCR
+
+  group    Group              @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  paidBy   User               @relation("ExpensePayer", fields: [paidById], references: [id])
+  splits   ExpenseSplit[]
+  comments ExpenseComment[]
+  payments ExpensePayment[]
+
+  @@index([groupId])
+  @@index([paidById])
+  @@index([occurredAt])
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  ownerId   String
+  /// Display label — also persisted on Expense.category for new entries.
+  label     String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  owner User @relation("CategoryOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@unique([ownerId, label])
+  @@index([ownerId])
+}
+
+model RecurringExpense {
+  id          String   @id @default(cuid())
+  groupId     String
+  createdById String
+  paidById    String
+
+  // Template fields (mirror Expense)
+  description String
+  amountMinor BigInt
+  currency    String
+  category    String   @default("other")
+  splitMode   String   @default("equal")
+  // Resolved splits, same shape as ExpenseSplit but stored inline so the
+  // template stays self-contained.  Shape: [{userId, shareMinor, shareRatio?}]
+  splits      Json
+
+  // Cadence
+  cadence    String   // 'daily' | 'weekly' | 'monthly'
+  dayOfWeek  Int?     // 0–6 (Sun–Sat) when cadence='weekly'
+  dayOfMonth Int?     // 1–31 when cadence='monthly' (>last-day-of-month → clamp)
+  startDate  DateTime
+  endDate    DateTime?
+
+  // Tracking
+  lastGeneratedDate DateTime?
+  active            Boolean   @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  group     Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  createdBy User  @relation("RecurringExpenseCreator", fields: [createdById], references: [id])
+  paidBy    User  @relation("RecurringExpensePayer", fields: [paidById], references: [id])
+
+  @@index([groupId])
+  @@index([createdById])
+  @@index([active, lastGeneratedDate])
+}
+
+/// One row per payer of an Expense. Sum of amountMinor across all
+/// rows for an expense must equal the expense's amountMinor (enforced
+/// in the server action, not via DB check constraint).
+///
+/// Single-payer expenses still get exactly one ExpensePayment row,
+/// and Expense.paidById stays denormalized as the "primary payer"
+/// for older callers and for cheap rendering. computeNetBalances
+/// reads payments[] when present and falls back to {paidById} otherwise
+/// so pre-feature expenses keep balancing correctly.
+model ExpensePayment {
+  id          String @id @default(cuid())
+  expenseId   String
+  payerId     String
+  amountMinor BigInt
+
+  expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  payer   User    @relation("ExpensePaymentPayer", fields: [payerId], references: [id])
+
+  @@index([expenseId])
+  @@index([payerId])
+}
+
+model ExpenseComment {
+  id        String   @id @default(cuid())
+  expenseId String
+  authorId  String
+  body      String
+  createdAt DateTime @default(now())
+
+  expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  author  User    @relation(fields: [authorId], references: [id])
+
+  @@index([expenseId])
+  @@index([authorId])
+}
+
+model ExpenseSplit {
+  expenseId   String
+  userId      String
+  shareMinor  BigInt   // resolved share in the expense's currency
+  shareRatio  Float?   // for percent/shares modes, the raw input (for editing)
+
+  expense Expense @relation(fields: [expenseId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@id([expenseId, userId])
+  @@index([userId])
+}
+
+model Payment {
+  id          String   @id @default(cuid())
+  groupId     String
+  fromUserId  String
+  toUserId    String
+  amountMinor BigInt
+  currency    String
+  method      String   @default("cash") // cash (V1)
+  note        String?
+  occurredAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  group    Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  fromUser User  @relation("PaymentFrom", fields: [fromUserId], references: [id])
+  toUser   User  @relation("PaymentTo", fields: [toUserId], references: [id])
+
+  @@index([groupId])
+  @@index([fromUserId])
+  @@index([toUserId])
+}
+
+model DefaultSplit {
+  id           String   @id @default(cuid())
+  ownerId      String
+  label        String   // "split 50/50 with Anjali" or "rent 40/30/30"
+  scope        String   // 'group' | 'friend'
+  groupId      String?
+  friendUserId String?
+  splitMode    String   // equal | exact | percent | shares
+  shares       Json     // { userId -> ratio | exactMinor }
+  createdAt    DateTime @default(now())
+
+  owner  User   @relation("DefaultSplitOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  group  Group? @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  friend User?  @relation("DefaultSplitFriend", fields: [friendUserId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId])
+  @@index([groupId])
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  groupId   String
+  actorId   String
+  kind      String   // expense.added | expense.edited | expense.deleted | payment.recorded | member.added | group.created | ...
+  payload   Json
+  createdAt DateTime @default(now())
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  actor User  @relation(fields: [actorId], references: [id])
+
+  @@index([groupId, createdAt])
+}
+
+// One-sided contacts list. Kunal adding Sunny does NOT auto-add Kunal
+// to Sunny's contacts. See plan addendum "Contacts list".
+model Friend {
+  ownerId   String
+  friendId  String
+  addedAt   DateTime @default(now())
+
+  owner  User @relation("FriendOwner",    fields: [ownerId],  references: [id], onDelete: Cascade)
+  friend User @relation("FriendOfOwners", fields: [friendId], references: [id], onDelete: Cascade)
+
+  @@id([ownerId, friendId])
+  @@index([ownerId])
+  @@index([friendId])
+}
+
+// Web Push subscriptions — one per device/browser, per user.
+// Used to notify members when expenses/payments happen in their groups.
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  endpoint  String   @unique
+  p256dh    String
+  authKey   String
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Daily FX rates — pulled by scripts/update-fx-rates.ts cron
+model FxRate {
+  date  DateTime @db.Date
+  base  String   // ISO 4217
+  quote String   // ISO 4217
+  rate  Float
+
+  @@id([date, base, quote])
+  @@index([base, quote])
+}

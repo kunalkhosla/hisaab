@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hisaab — new entry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500;600;700&display=swap"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <link rel="stylesheet" href="base.css"/>
+  <style>
+    body {
+      /* dim the page behind */
+      background:
+        url('paper-texture.svg') repeat,
+        radial-gradient(120% 90% at 50% -20%, rgba(255, 245, 220, 0.5), transparent 60%),
+        var(--color-paper);
+      background-blend-mode: multiply, normal, normal;
+    }
+    .backdrop {
+      position: fixed; inset: 0;
+      background: rgba(46, 31, 18, 0.45);
+      backdrop-filter: blur(2px) saturate(110%);
+      z-index: 100;
+    }
+    .sheet-modal {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background:
+        url('paper-texture.svg') repeat,
+        var(--color-paper);
+      background-blend-mode: multiply, normal;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      box-shadow: 0 -12px 40px rgba(0,0,0,0.25);
+      z-index: 101;
+      max-height: 92vh;
+      overflow: auto;
+      padding: var(--space-4) var(--space-5) calc(var(--space-7) + env(safe-area-inset-bottom));
+      animation: rise 320ms var(--ease-snap);
+    }
+    @keyframes rise {
+      from { transform: translateY(40px); opacity: 0; }
+      to   { transform: none; opacity: 1; }
+    }
+    @media (min-width: 720px) {
+      .sheet-modal {
+        left: 50%; right: auto; bottom: auto;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: min(560px, 92vw);
+        border-radius: var(--radius-md);
+        max-height: 88vh;
+        padding: var(--space-6) var(--space-7) var(--space-7);
+        box-shadow: var(--shadow-lift);
+      }
+      @keyframes rise {
+        from { transform: translate(-50%, -46%); opacity: 0; }
+        to   { transform: translate(-50%, -50%); opacity: 1; }
+      }
+    }
+    .grabber {
+      width: 44px; height: 4px;
+      background: var(--color-ink-faded);
+      opacity: 0.45;
+      border-radius: 999px;
+      margin: 2px auto var(--space-3);
+    }
+    .sheet-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: var(--space-4);
+    }
+    .sheet-head h2 {
+      font-family: var(--font-script);
+      font-size: var(--type-2xl);
+      font-weight: 600;
+      margin: 0;
+      color: var(--color-ink);
+    }
+    .close {
+      border: none; background: transparent;
+      font-family: var(--font-serif);
+      color: var(--color-ink-faded);
+      cursor: pointer;
+      font-size: var(--type-md);
+    }
+    .row { display: flex; gap: var(--space-3); }
+    .row > .field { flex: 1; }
+    .currency-pick {
+      flex: 0 0 130px;
+    }
+    .amount-row .field__input { font-size: var(--type-3xl); }
+    .amount-row .field__select { font-size: var(--type-md); color: var(--color-ink-muted); }
+
+    .involved {
+      display: flex; flex-wrap: wrap; gap: var(--space-2);
+      margin-top: 6px;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px 6px 6px;
+      background: var(--color-paper-deep);
+      border: 1px solid var(--color-paper-edge);
+      border-radius: 999px;
+      font-family: var(--font-serif);
+      font-size: var(--type-sm);
+      color: var(--color-ink);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    .chip--active {
+      background: var(--color-paper);
+      border-color: var(--color-margin);
+      box-shadow: 0 0 0 1px rgba(184,43,43,0.20);
+    }
+    .chip--off { opacity: 0.45; text-decoration: line-through; }
+
+    .submit-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: var(--space-6);
+    }
+    .save-meta {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--type-xs);
+      color: var(--color-ink-faded);
+      max-width: 24ch;
+    }
+    .saved-shortcut {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px;
+      background: rgba(31, 58, 95, 0.06);
+      border: 1px dashed var(--color-pen-blue);
+      border-radius: 999px;
+      color: var(--color-pen-blue);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--type-xs);
+      margin-bottom: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+  <!-- The 'page behind' (use the group view for context) -->
+  <main class="page" aria-hidden="true" style="filter: brightness(0.96);">
+    <header class="app-header">
+      <span class="ghost" style="border:none;">← Goa Trip 2026</span>
+    </header>
+    <h1 style="opacity:.5;">Goa Trip 2026</h1>
+    <p class="caption" style="opacity:.5;">…</p>
+  </main>
+
+  <div class="backdrop"></div>
+
+  <section class="sheet-modal" role="dialog" aria-label="New entry">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2>new entry</h2>
+      <button class="close" type="button">close</button>
+    </div>
+
+    <span class="saved-shortcut">
+      using shortcut · <strong>“equal split, all 5”</strong> · tap to clear
+    </span>
+
+    <div class="field amount-row row">
+      <div class="field" style="flex:1;">
+        <label class="field__label" for="amt">amount</label>
+        <input id="amt" class="field__input field__input--money money" value="4,500" inputmode="decimal"/>
+      </div>
+      <div class="field currency-pick">
+        <label class="field__label" for="cur">currency</label>
+        <select id="cur" class="field__select">
+          <option>₹  INR</option>
+          <option>$  USD</option>
+          <option>€  EUR</option>
+          <option>£  GBP</option>
+          <option>د.إ AED</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field__label" for="desc">what was it for?</label>
+      <input id="desc" class="field__input" placeholder="beach shack dinner" value="Beach shack dinner"/>
+    </div>
+
+    <div class="row">
+      <div class="field" style="flex:1;">
+        <label class="field__label" for="paid">who paid</label>
+        <select id="paid" class="field__select">
+          <option>Kunal (you)</option>
+          <option>Anjali</option>
+          <option>Rohan</option>
+          <option>Diya</option>
+          <option>Nikhil</option>
+        </select>
+      </div>
+      <div class="field" style="flex:1;">
+        <label class="field__label" for="date">date</label>
+        <input id="date" class="field__input" value="26 May 2026"/>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field__label">who's involved</label>
+      <div class="involved">
+        <span class="chip chip--active"><span class="monogram monogram--sm" style="background:#E7D6B0;">K</span> Kunal</span>
+        <span class="chip chip--active"><span class="monogram monogram--sm" style="background:#DDC9A7;">A</span> Anjali</span>
+        <span class="chip chip--active"><span class="monogram monogram--sm" style="background:#E5D2AC;">R</span> Rohan</span>
+        <span class="chip chip--active"><span class="monogram monogram--sm" style="background:#D8C5A2;">D</span> Diya</span>
+        <span class="chip chip--off"><span class="monogram monogram--sm" style="background:#E0CFB0;">N</span> Nikhil</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field__label">split</label>
+      <div class="tabs" role="tablist" style="margin-top:6px;">
+        <button class="tabs__btn tabs__btn--active">equal</button>
+        <button class="tabs__btn">exact</button>
+        <button class="tabs__btn">%</button>
+        <button class="tabs__btn">shares</button>
+      </div>
+      <p class="caption" style="margin-top:8px;">₹ 1,125 each · 4 people</p>
+    </div>
+
+    <div class="field">
+      <label class="field__label">category</label>
+      <div class="cat-row">
+        <button class="cat-chip cat-chip--active"><svg><use href="flourishes.svg#cat-food"/></svg>food</button>
+        <button class="cat-chip"><svg><use href="flourishes.svg#cat-transport"/></svg>transport</button>
+        <button class="cat-chip"><svg><use href="flourishes.svg#cat-lodging"/></svg>lodging</button>
+        <button class="cat-chip"><svg><use href="flourishes.svg#cat-utilities"/></svg>utilities</button>
+        <button class="cat-chip"><svg><use href="flourishes.svg#cat-entertainment"/></svg>fun</button>
+        <button class="cat-chip"><svg><use href="flourishes.svg#cat-other"/></svg>other</button>
+      </div>
+    </div>
+
+    <div class="submit-row">
+      <span class="save-meta">
+        ₹ 4,500 ≈ <strong class="money">$ 54.20</strong> &middot; today's rate
+      </span>
+      <button class="seal" type="button">
+        save entry
+      </button>
+    </div>
+  </section>
+</body>
+</html>

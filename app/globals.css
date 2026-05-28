@@ -1,0 +1,374 @@
+@import 'tailwindcss';
+
+/* ───────────────────────────────────────────────────────────────
+   Hisaab — three themes
+   Default: heritage (E — boutique modern, indigo + marigold)
+   Optional: minimal (A — Stripe/Linear), playful (B — Cash/Monzo)
+   Switch via data-theme="minimal" | "playful" on <html>.
+
+   Token NAMES from the old diary system are preserved so existing
+   components keep compiling; only the VALUES change per theme.
+   ─────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* All themed values are CSS custom-prop indirections that get
+     overridden by [data-theme] blocks below. */
+  --color-paper:       var(--t-bg);
+  --color-paper-deep:  var(--t-bg-tinted);
+  --color-paper-edge:  var(--t-border);
+
+  --color-ink:         var(--t-text);
+  --color-ink-muted:   var(--t-text-secondary);
+  --color-ink-faded:   var(--t-text-muted);
+
+  --color-pen-blue:    var(--t-accent-cool);
+  --color-pen-red:     var(--t-accent-warm);
+  --color-margin:      var(--t-accent);
+  --color-stamp-green: var(--t-positive);
+
+  --color-line-strong: var(--t-line-strong);
+
+  --font-serif:        var(--t-font-display);
+  --font-script:       var(--t-font-script);
+
+  --radius-soft: 14px;
+
+  --shadow-page: 0 1px 0 rgb(0 0 0 / 0.04),
+                 0 8px 24px rgb(0 0 0 / 0.06),
+                 0 2px 6px rgb(0 0 0 / 0.04);
+  --shadow-lift: 0 4px 14px rgb(0 0 0 / 0.10),
+                 0 1px 3px rgb(0 0 0 / 0.06);
+}
+
+/* ── Heritage (default — E) ──────────────────────────────────── */
+:root,
+[data-theme='heritage'] {
+  --t-bg:              #FBF6EC;          /* ivory */
+  --t-bg-tinted:       #F1E9DA;
+  --t-border:          rgba(27, 51, 88, 0.16);
+  --t-line-strong:     rgba(27, 51, 88, 0.10);
+
+  --t-text:            #112341;          /* indigo-deep */
+  --t-text-secondary:  #1B3358;
+  --t-text-muted:      #7A8DA3;
+
+  --t-accent:          #E58020;          /* marigold (primary action) */
+  --t-accent-deep:     #C66709;
+  --t-accent-warm:     #C5392E;          /* vermilion (delete / negative) */
+  --t-accent-cool:     #1B3358;          /* indigo (info / receivable) */
+  --t-positive:        #1F6E66;          /* peacock (settled / paid) */
+
+  --t-font-display:    var(--font-fraunces), 'Cormorant Garamond', Georgia, serif;
+  --t-font-script:     var(--font-fraunces), 'Cormorant Garamond', Georgia, serif;
+  --t-font-body:       var(--font-dm-sans), -apple-system, system-ui, sans-serif;
+  --t-font-mono:       var(--font-jetbrains-mono), ui-monospace, monospace;
+  --t-font-deva:       var(--font-noto-deva), system-ui, sans-serif;
+
+  --t-feature-display: "opsz" 144, "SOFT" 50;
+  --t-display-style:   normal;  /* heritage uses upright + italic mix */
+  --t-divider-bg: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'><g fill='none' stroke='%231B3358' stroke-width='0.8' opacity='0.45'><path d='M0 7 L14 0 L28 7 L14 14 Z'/><path d='M14 0 V14 M0 7 H28'/></g></svg>") repeat-x center;
+}
+
+/* ── Minimal (A) ─────────────────────────────────────────────── */
+[data-theme='minimal'] {
+  --t-bg:              #FAFAF8;          /* warm bone */
+  --t-bg-tinted:       #F4F4F2;
+  --t-border:          #E8E6E1;
+  --t-line-strong:     rgba(24, 24, 27, 0.06);
+
+  --t-text:            #18181B;          /* zinc-900 */
+  --t-text-secondary:  #3F3F46;
+  --t-text-muted:      #71717A;
+
+  --t-accent:          #2E7D5F;          /* sage */
+  --t-accent-deep:     #1F5C44;
+  --t-accent-warm:     #B4513E;          /* terracotta (negative) */
+  --t-accent-cool:     #2E7D5F;          /* same sage */
+  --t-positive:        #2E7D5F;
+
+  --t-font-display:    var(--font-plus-jakarta), -apple-system, system-ui, sans-serif;
+  --t-font-script:     var(--font-plus-jakarta), -apple-system, system-ui, sans-serif;
+  --t-font-body:       var(--font-plus-jakarta), -apple-system, system-ui, sans-serif;
+  --t-font-mono:       var(--font-geist-mono), 'JetBrains Mono', ui-monospace, monospace;
+  --t-feature-display: "kern" 1;
+  --t-display-style:   normal;
+  --t-divider-bg:      linear-gradient(to right, transparent, var(--t-border) 20%, var(--t-border) 80%, transparent) repeat-x center / 100% 1px;
+}
+
+/* ── Playful (B) ─────────────────────────────────────────────── */
+[data-theme='playful'] {
+  --t-bg:              #FFF5E8;          /* cream */
+  --t-bg-tinted:       #FFEAD2;
+  --t-border:          #1A1212;          /* near-black borders */
+  --t-line-strong:     rgba(26, 18, 18, 0.12);
+
+  --t-text:            #1A1212;
+  --t-text-secondary:  #4A3838;
+  --t-text-muted:      #7A6A6A;
+
+  --t-accent:          #FF5A3C;          /* coral */
+  --t-accent-deep:     #D03A1F;
+  --t-accent-warm:     #FF5A3C;
+  --t-accent-cool:     #2EC4FF;          /* sky */
+  --t-positive:        #22A77A;          /* jade */
+
+  --t-font-display:    var(--font-bricolage), 'Plus Jakarta Sans', -apple-system, system-ui, sans-serif;
+  --t-font-script:     var(--font-bricolage), 'Plus Jakarta Sans', -apple-system, system-ui, sans-serif;
+  --t-font-body:       var(--font-dm-sans), -apple-system, system-ui, sans-serif;
+  --t-font-mono:       var(--font-jetbrains-mono), ui-monospace, monospace;
+  --t-feature-display: "opsz" 96;
+  --t-display-style:   normal;
+  --t-divider-bg:      linear-gradient(to right, var(--t-border) 0 4px, transparent 4px 8px) repeat-x center / 8px 2px;
+}
+
+/* ── Base body ───────────────────────────────────────────────── */
+html, body {
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgb(0 0 0 / 0.015), transparent 60%),
+    radial-gradient(60% 50% at 0% 100%, rgb(0 0 0 / 0.015), transparent 60%),
+    var(--t-bg);
+  color: var(--t-text);
+  font-family: var(--t-font-body);
+  font-feature-settings: 'kern' on, 'liga' on;
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* Headings — display font + variable axes (heritage uses Fraunces SOFT) */
+h1, h2, h3 {
+  font-family: var(--t-font-display);
+  font-variation-settings: var(--t-feature-display);
+  letter-spacing: -0.015em;
+  color: var(--t-text);
+}
+
+/* ── Utility classes ─────────────────────────────────────────── */
+.font-script { font-family: var(--t-font-script); font-style: italic; }
+.font-serif  { font-family: var(--t-font-display); }
+.font-mono   { font-family: var(--t-font-mono); }
+.font-deva   { font-family: var(--t-font-deva, var(--t-font-body)); }
+
+.money,
+.num {
+  font-family: var(--t-font-mono);
+  font-feature-settings: 'tnum' on, 'lnum' on, 'kern' on;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.005em;
+}
+
+/* ── Page-sheet (no more vermilion margin — kept as a max-width wrap)
+   Use longhand padding properties so a child can override
+   padding-bottom (e.g. extra clearance for the fixed bottom nav)
+   without the shorthand clobbering it. */
+.page-sheet {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 2.5rem;
+  padding-inline: 1.25rem;
+  /* Clear the fixed bottom nav (~62px content + iOS safe-area + 6px)
+     with a generous buffer so the last button (e.g. /add's save) is
+     comfortably above the nav, not flush. */
+  padding-bottom: calc(env(safe-area-inset-bottom) + 9rem);
+  min-height: 100vh;
+}
+@media (min-width: 640px) {
+  .page-sheet {
+    padding-top: 3rem;
+    padding-inline: 2rem;
+    /* Bottom nav is hidden on sm+, so this is just normal page breathing room. */
+    padding-bottom: 3rem;
+  }
+}
+
+/* Notebook rule-lines — only on heritage; off elsewhere */
+.ruled {
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(32px - 1px),
+    var(--t-line-strong) calc(32px - 1px),
+    var(--t-line-strong) 32px
+  );
+  background-size: 100% 32px;
+}
+[data-theme='minimal'] .ruled,
+[data-theme='playful'] .ruled {
+  background-image: none;
+}
+
+/* Section divider — visual changes per theme */
+.diary-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 1.75rem 1rem;
+  color: var(--t-text-muted);
+  text-transform: lowercase;
+  letter-spacing: 0.06em;
+  font-size: 0.78rem;
+  font-style: italic;
+}
+.diary-divider::before,
+.diary-divider::after {
+  content: '';
+  flex: 1;
+  height: 14px;
+  background: var(--t-divider-bg);
+  opacity: 0.7;
+}
+[data-theme='minimal'] .diary-divider,
+[data-theme='playful'] .diary-divider {
+  font-style: normal;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+[data-theme='playful'] .diary-divider {
+  color: var(--t-accent-deep);
+}
+
+/* Primary CTA — was "wax seal" — now adapts per theme */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  background: var(--t-accent);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--t-font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  position: relative;
+  transition: transform 120ms ease, box-shadow 200ms ease, background 200ms ease;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.10);
+}
+.seal:hover  { background: var(--t-accent-deep); transform: translateY(-1px); box-shadow: 0 8px 22px rgb(0 0 0 / 0.14); }
+.seal:active { transform: translateY(0); }
+.seal--green { background: var(--t-positive); }
+.seal--green:hover { background: var(--t-positive); filter: brightness(0.92); }
+.seal--ink   { background: var(--t-accent-cool); }
+.seal--ink:hover { background: var(--t-accent-cool); filter: brightness(1.1); }
+
+/* Playful = chunky offset shadow */
+[data-theme='playful'] .seal {
+  border: 2px solid var(--t-border);
+  box-shadow: 4px 4px 0 var(--t-border);
+  border-radius: 999px;
+  text-transform: none;
+}
+[data-theme='playful'] .seal:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--t-border);
+}
+[data-theme='playful'] .seal:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--t-border);
+}
+
+/* Minimal = hairline rect, no shadow */
+[data-theme='minimal'] .seal {
+  border-radius: 8px;
+  background: var(--t-text);
+  color: var(--t-bg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  text-transform: none;
+}
+[data-theme='minimal'] .seal:hover {
+  background: #000;
+}
+
+/* Ghost / secondary button */
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--t-border);
+  color: var(--t-text);
+  padding: 0.5rem 0.875rem;
+  border-radius: 999px;
+  font-family: var(--t-font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 38px;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.ghost:hover {
+  border-color: var(--t-text-secondary);
+  background: var(--t-bg-tinted);
+}
+[data-theme='playful'] .ghost {
+  border: 2px solid var(--t-border);
+  border-radius: 999px;
+  background: var(--t-bg);
+  font-weight: 700;
+}
+[data-theme='playful'] .ghost:hover {
+  background: var(--t-bg-tinted);
+}
+[data-theme='minimal'] .ghost {
+  border-radius: 6px;
+}
+
+/* Monogram */
+.monogram {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--t-bg-tinted);
+  border: 1px solid var(--t-border);
+  color: var(--t-text);
+  font-family: var(--t-font-display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+.monogram-sm { width: 26px; height: 26px; font-size: 0.8rem; }
+.monogram-lg { width: 48px; height: 48px; font-size: 1.25rem; }
+[data-theme='playful'] .monogram {
+  border: 2px solid var(--t-border);
+  background: var(--t-accent);
+  color: white;
+  font-family: var(--t-font-body);
+  font-weight: 700;
+}
+
+/* ── Bottom nav — adapts per theme ───────────────────────────── */
+.app-nav {
+  background: linear-gradient(to top, var(--t-bg-tinted), var(--t-bg));
+  border-top: 1px solid var(--t-border);
+}
+/* Hide the bottom nav whenever the user is typing into a form field —
+   keeps the save button (and the field itself) reachable above the
+   on-screen keyboard on mobile. */
+body:has(input:focus, textarea:focus, select:focus) .app-nav {
+  display: none;
+}
+[data-theme='minimal'] .app-nav {
+  background: var(--t-bg);
+  border-top: 1px solid var(--t-border);
+}
+[data-theme='playful'] .app-nav {
+  background: var(--t-bg);
+  border-top: 2px solid var(--t-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

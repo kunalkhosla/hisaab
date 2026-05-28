@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hisaab — design pass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500;600;700&display=swap"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <link rel="stylesheet" href="base.css"/>
+</head>
+<body>
+  <main class="page">
+    <header class="app-header">
+      <div class="app-header__brand">
+        <img src="wordmark.svg" alt="Hisaab" class="wordmark"/>
+        <span class="app-header__date">design preview</span>
+      </div>
+      <button class="ghost" onclick="document.documentElement.classList.toggle('theme-dark')">toggle dark</button>
+    </header>
+
+    <h1>Daadi's diary, digitized.</h1>
+    <p class="caption" style="max-width:48ch;">
+      Static mockups for the Hisaab PWA. Each page is a complete, self-contained
+      HTML file — open any of them directly in a browser. Tokens in
+      <code>tokens.css</code>, primitives in <code>base.css</code>.
+    </p>
+
+    <div class="divider"><span>seven pages</span></div>
+
+    <section class="mockup-grid">
+      <a href="01-login.html" class="mockup-card sheet--curl">
+        <div class="mockup-card__no">01</div>
+        <div class="mockup-card__title">Login</div>
+        <div class="mockup-card__desc">Wordmark, origin tagline, one Google button.</div>
+      </a>
+      <a href="08-onboarding.html" class="mockup-card sheet--curl">
+        <div class="mockup-card__no">08</div>
+        <div class="mockup-card__title">Onboarding</div>
+        <div class="mockup-card__desc">First-run: name + display currency. One-time after Google sign-in.</div>
+      </a>
+      <a href="02-groups-list.html" class="mockup-card sheet--curl">
+        <div class="mockup-card__no">02</div>
+        <div class="mockup-card__title">Groups list</div>
+        <div class="mockup-card__desc">Your open accounts, with balances in fountain-pen color.</div>
+      </a>
+      <a href="03-group-view.html" class="mockup-card sheet--curl">
+        <div class="mockup-card__no">03</div>
+        <div class="mockup-card__title">Group view</div>
+        <div class="mockup-card__desc">Simplified debt graph + ruled expense list + PAID stamp.</div>
+      </a>
+      <a href="04-add-expense.html" class="mockup-card sheet--curl">
+        <div class="mockup-card__no">04</div>
+        <div class="mockup-card__title">Add expense</div>
+        <div class="mockup-card__desc">Bottom sheet. Money input large. Wax-seal save.</div>
+      </a>
+      <a href="05-settle-up.html" class="mockup-card sheet--curl">
+        <div class="mockup-card__no">05</div>
+        <div class="mockup-card__title">Settle up</div>
+        <div class="mockup-card__desc">Cash payment recording. PAID stamp animation on confirm.</div>
+      </a>
+      <a href="06-empty-state.html" class="mockup-card sheet--curl">
+        <div class="mockup-card__no">06</div>
+        <div class="mockup-card__title">Empty state</div>
+        <div class="mockup-card__desc">Open diary illustration. First-time onboarding.</div>
+      </a>
+      <a href="07-insights.html" class="mockup-card sheet--curl">
+        <div class="mockup-card__no">07</div>
+        <div class="mockup-card__title">Insights</div>
+        <div class="mockup-card__desc">Trend, category, paid-vs-share. Charts skinned in diary palette.</div>
+      </a>
+    </section>
+
+    <div class="divider"><span>brand assets</span></div>
+
+    <section class="mockup-grid">
+      <div class="sheet" style="grid-column: span 2;">
+        <div class="mockup-card__title">Daadi mark</div>
+        <div style="margin-top:8px; display:flex; gap:24px; align-items:center;">
+          <img src="daadi-mark.svg" alt="" style="width:180px; height:180px;"/>
+          <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-start;">
+            <img src="daadi-mark.svg" alt="" style="width:64px; height:64px;"/>
+            <img src="daadi-mark.svg" alt="" style="width:32px; height:32px;"/>
+            <img src="daadi-mark.svg" alt="" style="width:16px; height:16px;"/>
+          </div>
+        </div>
+        <p class="caption" style="margin:8px 0 0; max-width:48ch;">
+          Distilled silhouette of Badi Mummy: silver hair pulled back, glasses,
+          small red diary in her lap. Reads at 16 → 180 px. Used as favicon,
+          PWA icon, and a small avatar in the header.
+          <br/><em>Full portrait illustration deferred — see plan parking lot.</em>
+        </p>
+      </div>
+      <div class="sheet">
+        <div class="mockup-card__title">Wordmark</div>
+        <img src="wordmark.svg" alt="" style="margin-top:8px; height:64px;"/>
+      </div>
+      <div class="sheet">
+        <div class="mockup-card__title">BMHD seal</div>
+        <svg width="72" height="72" style="margin-top:8px; color: var(--color-pen-red);"><use href="flourishes.svg#bmhd-seal"/></svg>
+        <p class="caption" style="margin:6px 0 0;">Easter-egg origin nod. About page + 404.</p>
+      </div>
+      <div class="sheet">
+        <div class="mockup-card__title">Inkwell + nib</div>
+        <svg width="64" height="64" style="margin-top:8px; color: var(--color-ink);"><use href="flourishes.svg#inkwell-nib"/></svg>
+        <p class="caption" style="margin:6px 0 0;">Favicon source.</p>
+      </div>
+      <div class="sheet">
+        <div class="mockup-card__title">Squiggle divider</div>
+        <svg width="220" height="14" style="margin-top:14px; color: var(--color-ink-faded);"><use href="flourishes.svg#squiggle"/></svg>
+      </div>
+      <div class="sheet">
+        <div class="mockup-card__title">PAID stamp</div>
+        <svg width="140" height="56" style="margin-top:8px; color: var(--color-stamp-green);"><use href="flourishes.svg#paid-stamp"/></svg>
+      </div>
+      <div class="sheet">
+        <div class="mockup-card__title">Hand-drawn arrow ↝</div>
+        <svg width="80" height="24" style="margin-top:16px; color: var(--color-ink-faded);"><use href="flourishes.svg#arrow"/></svg>
+      </div>
+    </section>
+
+    <div class="divider"><span>palette</span></div>
+    <section style="display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px;">
+      <div class="sheet" style="padding:0; overflow:hidden;">
+        <div style="height:60px; background:var(--color-paper);"></div>
+        <div style="padding:8px 10px;"><strong>paper</strong><br/><span class="caption">#F4E9D0</span></div>
+      </div>
+      <div class="sheet" style="padding:0; overflow:hidden;">
+        <div style="height:60px; background:var(--color-ink);"></div>
+        <div style="padding:8px 10px;"><strong>ink</strong><br/><span class="caption">#2E1F12</span></div>
+      </div>
+      <div class="sheet" style="padding:0; overflow:hidden;">
+        <div style="height:60px; background:var(--color-ink-faded);"></div>
+        <div style="padding:8px 10px;"><strong>ink faded</strong><br/><span class="caption">#8B6B3D</span></div>
+      </div>
+      <div class="sheet" style="padding:0; overflow:hidden;">
+        <div style="height:60px; background:var(--color-pen-blue);"></div>
+        <div style="padding:8px 10px;"><strong>pen blue</strong><br/><span class="caption">#1F3A5F</span></div>
+      </div>
+      <div class="sheet" style="padding:0; overflow:hidden;">
+        <div style="height:60px; background:var(--color-pen-red);"></div>
+        <div style="padding:8px 10px;"><strong>pen red</strong><br/><span class="caption">#7A2E2E</span></div>
+      </div>
+      <div class="sheet" style="padding:0; overflow:hidden;">
+        <div style="height:60px; background:var(--color-margin);"></div>
+        <div style="padding:8px 10px;"><strong>margin</strong><br/><span class="caption">#B82B2B</span></div>
+      </div>
+      <div class="sheet" style="padding:0; overflow:hidden;">
+        <div style="height:60px; background:var(--color-stamp-green);"></div>
+        <div style="padding:8px 10px;"><strong>stamp green</strong><br/><span class="caption">#4B6B3A</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

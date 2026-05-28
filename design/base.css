@@ -1,0 +1,508 @@
+/* ─────────────────────────────────────────────────────────────────
+   Hisaab — shared layout + typography primitives
+   ───────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background:
+    /* very faint paper grain */
+    url('paper-texture.svg') repeat,
+    /* warm gradient to suggest light hitting the page */
+    radial-gradient(120% 90% at 50% -20%, rgba(255, 245, 220, 0.5), transparent 60%),
+    var(--color-paper);
+  background-blend-mode: multiply, normal, normal;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--type-md);
+  line-height: var(--leading-normal);
+  font-feature-settings: var(--feature-body);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Page container — feels like a sheet ── */
+.page {
+  position: relative;
+  max-width: var(--layout-page-max);
+  margin: 0 auto;
+  padding: var(--space-7) var(--layout-page-pad) calc(var(--space-9) + 64px) var(--layout-margin);
+  min-height: 100vh;
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding-left: var(--layout-margin-mob);
+    padding-right: var(--space-4);
+    padding-top: var(--space-5);
+  }
+}
+
+/* ── The vermilion margin rule down the left ── */
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--layout-margin) - 24px);
+  width: 1.5px;
+  background: var(--color-margin);
+  opacity: 0.55;
+}
+@media (max-width: 640px) {
+  .page::before { left: calc(var(--layout-margin-mob) - 18px); }
+}
+
+/* a softer secondary rule a few pixels in, like school ruled paper */
+.page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--layout-margin) - 18px);
+  width: 1px;
+  background: var(--color-margin);
+  opacity: 0.18;
+}
+@media (max-width: 640px) {
+  .page::after { left: calc(var(--layout-margin-mob) - 12px); }
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--color-ink);
+  letter-spacing: -0.005em;
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--space-3);
+}
+h1 { font-size: var(--type-2xl); }
+h2 { font-size: var(--type-xl); }
+h3 { font-size: var(--type-lg); }
+
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+
+.caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink-faded);
+  font-size: var(--type-xs);
+}
+
+.money {
+  font-feature-settings: var(--feature-money);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.muted { color: var(--color-ink-muted); }
+.faded { color: var(--color-ink-faded); }
+.pen-blue { color: var(--color-pen-blue); }
+.pen-red  { color: var(--color-pen-red); }
+
+/* ── Notebook rule-lines applied to a list ── */
+.ruled {
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--rule-height) - 1px),
+    var(--rule-color) calc(var(--rule-height) - 1px),
+    var(--rule-color) var(--rule-height)
+  );
+  background-size: 100% var(--rule-height);
+  background-position: 0 0;
+}
+
+/* ── Section divider — squiggle ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-6) 0 var(--space-4);
+  color: var(--color-ink-faded);
+  text-transform: lowercase;
+  letter-spacing: 0.05em;
+  font-style: italic;
+  font-size: var(--type-xs);
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 8px;
+  background: url('flourishes.svg#squiggle') center/contain no-repeat;
+  opacity: 0.55;
+}
+
+/* ── Pages-as-card ── */
+.sheet {
+  position: relative;
+  background:
+    url('paper-texture.svg') repeat,
+    var(--color-paper);
+  background-blend-mode: multiply, normal;
+  border: 1px solid var(--color-paper-edge);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-page);
+  transition: transform var(--dur-normal) var(--ease-paper),
+              box-shadow var(--dur-normal) var(--ease-paper);
+}
+.sheet:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lift);
+}
+/* Page-corner curl (top-right) — pseudo element with skew + gradient */
+.sheet--curl::after {
+  content: "";
+  position: absolute;
+  top: -1px; right: -1px;
+  width: 26px; height: 26px;
+  background:
+    linear-gradient(225deg,
+      var(--color-paper-deep) 0%,
+      var(--color-paper-deep) 48%,
+      rgba(0,0,0,0.18) 49%,
+      transparent 50%);
+  border-top-right-radius: var(--radius-md);
+  pointer-events: none;
+  transition: transform var(--dur-normal) var(--ease-paper);
+}
+.sheet--curl:hover::after { transform: scale(1.2); }
+
+/* ── Wax-seal stamp button ── */
+.seal {
+  --seal-color: var(--color-pen-red);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  background: var(--seal-color);
+  color: #F5E9CC;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--type-sm);
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    inset 0 -2px 0 rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    0 2px 0 rgba(46,31,18,0.16),
+    0 6px 14px rgba(122,46,46,0.30);
+  transition: transform var(--dur-quick) var(--ease-snap),
+              box-shadow var(--dur-quick) var(--ease-snap);
+}
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255,235,200,0.35);
+  pointer-events: none;
+}
+.seal:hover { transform: translateY(-1px) rotate(-0.5deg); }
+.seal:active { transform: translateY(1px); box-shadow: var(--shadow-press); }
+.seal--circle {
+  width: 86px; height: 86px;
+  border-radius: 50%;
+  padding: 0;
+  font-family: var(--font-script);
+  font-size: var(--type-lg);
+  flex-direction: column;
+  gap: 0;
+  line-height: 1;
+}
+.seal--green { --seal-color: var(--color-stamp-green); box-shadow:
+    inset 0 -2px 0 rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    0 2px 0 rgba(46,31,18,0.16),
+    0 6px 14px rgba(75,107,58,0.30); }
+.seal--ink { --seal-color: var(--color-pen-blue); box-shadow:
+    inset 0 -2px 0 rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    0 2px 0 rgba(46,31,18,0.16),
+    0 6px 14px rgba(31,58,95,0.30); }
+
+/* ── Ghost button (less weight, looks like a pencil note) ── */
+.ghost {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: transparent;
+  border: 1.5px dashed var(--color-ink-faded);
+  color: var(--color-ink);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-soft);
+  font-family: var(--font-serif);
+  font-size: var(--type-sm);
+  cursor: pointer;
+  min-height: 44px;
+  transition: border-color var(--dur-quick) var(--ease-paper),
+              background var(--dur-quick) var(--ease-paper);
+}
+.ghost:hover { border-color: var(--color-ink); background: rgba(46,31,18,0.04); }
+
+/* ── PAID rubber stamp overlay ── */
+.stamp-paid {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  border: 3px double var(--color-stamp-green);
+  color: var(--color-stamp-green);
+  padding: 4px 14px;
+  border-radius: 4px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: var(--type-md);
+  letter-spacing: 0.18em;
+  opacity: 0.55;
+  pointer-events: none;
+  text-shadow: 0 0 1px rgba(0,0,0,0.05);
+  filter: contrast(1.05);
+  /* a slight bleed effect */
+  mix-blend-mode: multiply;
+}
+
+/* ── Monogram avatar (initials in a circle, hand-stamped feel) ── */
+.monogram {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--color-paper-deep);
+  border: 1.5px solid var(--color-ink-faded);
+  color: var(--color-ink);
+  font-family: var(--font-script);
+  font-size: var(--type-md);
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0;
+  user-select: none;
+}
+.monogram--sm { width: 28px; height: 28px; font-size: var(--type-sm); }
+.monogram--lg { width: 52px; height: 52px; font-size: var(--type-lg); }
+.monogram--stack { margin-left: -10px; box-shadow: -2px 0 0 var(--color-paper); }
+
+/* ── Hand-drawn arrow glyph ── */
+.arrow {
+  font-family: var(--font-script);
+  font-size: 1.4em;
+  color: var(--color-ink-faded);
+  display: inline-block;
+  transform: translateY(0.05em);
+  letter-spacing: 0;
+}
+
+/* ── App chrome: header + bottom nav ── */
+.app-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+}
+.app-header__brand {
+  display: flex; align-items: baseline; gap: var(--space-3);
+}
+.app-header__brand .wordmark {
+  height: 38px;
+  width: auto;
+}
+.app-header__date {
+  font-family: var(--font-script);
+  font-size: var(--type-lg);
+  color: var(--color-ink-faded);
+}
+
+.bottom-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background:
+    linear-gradient(to top, var(--color-paper-deep), var(--color-paper));
+  border-top: 1px solid var(--color-paper-edge);
+  padding: 6px max(env(safe-area-inset-left), 8px) calc(env(safe-area-inset-bottom) + 6px);
+  z-index: 10;
+}
+.bottom-nav__item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 10px;
+  min-width: 56px; min-height: 48px;
+  border: none; background: transparent;
+  color: var(--color-ink-faded);
+  font-family: var(--font-serif);
+  font-size: var(--type-2xs);
+  cursor: pointer;
+  position: relative;
+}
+.bottom-nav__item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+.bottom-nav__item--active { color: var(--color-ink); }
+.bottom-nav__item--active::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 18px; height: 2px;
+  background: var(--color-margin);
+  border-radius: 1px;
+  opacity: 0.75;
+}
+.bottom-nav__item--add svg { color: var(--color-pen-red); width: 28px; height: 28px; }
+
+/* ── FAB ── */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: calc(env(safe-area-inset-bottom) + 76px);
+  z-index: 9;
+}
+@media (min-width: 641px) {
+  .fab { bottom: 28px; }
+  .bottom-nav { display: none; }
+}
+
+/* ── Form primitives (writing-on-rules feel) ── */
+.field {
+  display: flex; flex-direction: column; gap: 6px;
+  margin-bottom: var(--space-5);
+}
+.field__label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-ink-faded);
+  font-size: var(--type-xs);
+  text-transform: lowercase;
+  letter-spacing: 0.04em;
+}
+.field__input,
+.field__select,
+.field__textarea {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px dashed var(--color-ink-faded);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--type-lg);
+  padding: 6px 2px 8px;
+  width: 100%;
+  line-height: 1.4;
+  font-feature-settings: var(--feature-body);
+  min-height: 44px;
+}
+.field__input--money {
+  font-feature-settings: var(--feature-money);
+  font-size: var(--type-2xl);
+  color: var(--color-pen-blue);
+}
+.field__input:focus,
+.field__select:focus,
+.field__textarea:focus {
+  outline: none;
+  border-bottom-color: var(--color-margin);
+  border-bottom-style: solid;
+}
+
+/* ── Tabs (split-mode picker) ── */
+.tabs {
+  display: inline-flex;
+  background: var(--color-paper-deep);
+  border: 1px solid var(--color-paper-edge);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+}
+.tabs__btn {
+  border: none; background: transparent;
+  font-family: var(--font-serif);
+  font-size: var(--type-sm);
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--color-ink-faded);
+  cursor: pointer;
+  min-height: 40px;
+}
+.tabs__btn--active {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-page);
+}
+
+/* ── Category chips (with small hand-drawn icons) ── */
+.cat-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-2);
+}
+.cat-chip {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border: 1.5px dashed transparent;
+  border-radius: var(--radius-soft);
+  background: transparent;
+  color: var(--color-ink-faded);
+  font-family: var(--font-serif);
+  font-size: var(--type-2xs);
+  cursor: pointer;
+  min-height: 64px;
+}
+.cat-chip svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+.cat-chip--active {
+  border-color: var(--color-margin);
+  color: var(--color-ink);
+  background: rgba(184,43,43,0.06);
+}
+
+/* ── Accessibility ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Index page (mockup directory) ── */
+.mockup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+.mockup-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: var(--space-4);
+  border: 1px solid var(--color-paper-edge);
+  background: var(--color-paper);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-page);
+  transition: transform var(--dur-normal) var(--ease-paper);
+}
+.mockup-card:hover { transform: translateY(-3px) rotate(-0.3deg); }
+.mockup-card__no {
+  font-family: var(--font-script);
+  font-size: var(--type-2xl);
+  color: var(--color-pen-red);
+  line-height: 1;
+}
+.mockup-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--type-md);
+  margin-top: var(--space-2);
+}
+.mockup-card__desc {
+  font-style: italic;
+  color: var(--color-ink-faded);
+  font-size: var(--type-xs);
+  margin-top: var(--space-1);
+}

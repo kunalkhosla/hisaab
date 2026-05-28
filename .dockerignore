@@ -1,0 +1,33 @@
+# Don't ship dev cruft into the image
+node_modules
+.next
+.git
+.github
+.vscode
+.idea
+coverage
+test-results
+playwright-report
+playwright/.cache
+e2e
+
+# Local dev files
+.env
+.env.*
+!.env.example
+compose.dev.yml
+design
+
+# Build artifacts that shouldn't be in source
+*.log
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+
+# Tests aren't run in the image
+__tests__
+*.test.ts
+*.spec.ts
+vitest.config.ts
+vitest.setup.ts
+playwright.config.ts

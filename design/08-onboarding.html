@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hisaab — welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500;600;700&display=swap"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <link rel="stylesheet" href="base.css"/>
+  <style>
+    .onboard {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      padding: var(--space-7) var(--layout-margin-mob);
+    }
+    @media (min-width: 720px) {
+      .onboard { padding: var(--space-9) var(--layout-margin); }
+    }
+    .onboard-card {
+      width: min(480px, 100%);
+      position: relative;
+    }
+    .hello {
+      font-family: var(--font-script);
+      font-size: var(--type-3xl);
+      color: var(--color-ink);
+      line-height: 1.1;
+      margin: 0 0 var(--space-2);
+    }
+    .hello .name { color: var(--color-pen-red); }
+    .lead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--color-ink-muted);
+      font-size: var(--type-md);
+      margin: 0 0 var(--space-6);
+    }
+    .step {
+      display: flex; align-items: baseline; gap: var(--space-3);
+      font-family: var(--font-script);
+      color: var(--color-ink-faded);
+      font-size: var(--type-lg);
+      margin: var(--space-6) 0 var(--space-2);
+    }
+    .step__no {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-margin);
+      color: var(--color-margin);
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: var(--type-sm);
+      line-height: 1;
+    }
+    .currency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: var(--space-2);
+      margin-top: 6px;
+    }
+    .currency-chip {
+      display: flex; align-items: center; gap: 8px;
+      padding: 12px 12px;
+      border: 1.5px dashed var(--color-ink-faded);
+      border-radius: var(--radius-soft);
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-serif);
+      color: var(--color-ink);
+      font-size: var(--type-sm);
+      min-height: 56px;
+    }
+    .currency-chip__sym {
+      font-family: var(--font-serif);
+      font-feature-settings: var(--feature-money);
+      font-size: var(--type-lg);
+      color: var(--color-pen-blue);
+      min-width: 24px;
+      text-align: center;
+    }
+    .currency-chip--active {
+      border-color: var(--color-margin);
+      border-style: solid;
+      background: rgba(184,43,43,0.05);
+    }
+    .currency-chip:hover { border-color: var(--color-ink); }
+
+    .ghost-link {
+      background: none; border: none;
+      color: var(--color-pen-blue);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--type-xs);
+      cursor: pointer;
+      border-bottom: 1px dashed;
+      padding: 0;
+    }
+
+    .submit-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: var(--space-7);
+      gap: var(--space-3);
+    }
+    .note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--type-xs);
+      color: var(--color-ink-faded);
+      max-width: 32ch;
+      line-height: 1.4;
+    }
+    .seal-watermark {
+      position: absolute;
+      right: -28px; bottom: -32px;
+      opacity: 0.08;
+      color: var(--color-pen-red);
+      pointer-events: none;
+    }
+
+    .onboard-card > * { animation: settle 600ms var(--ease-paper) backwards; }
+    .onboard-card > *:nth-child(1) { animation-delay: 80ms; }
+    .onboard-card > *:nth-child(2) { animation-delay: 200ms; }
+    .onboard-card > *:nth-child(n+3) { animation-delay: 320ms; }
+    @keyframes settle {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="onboard page" style="padding-bottom: var(--space-7);">
+    <div class="onboard-card">
+      <h1 class="hello">Welcome, <span class="name">Kunal</span>.</h1>
+      <p class="lead">Two quick things, then we'll open your first page.</p>
+
+      <div class="step">
+        <span class="step__no">1</span>
+        <span>what should the others see?</span>
+      </div>
+      <div class="field">
+        <label class="field__label" for="name">your name</label>
+        <input id="name" class="field__input" value="Kunal Khosla"/>
+        <button class="ghost-link" type="button" style="margin-top:6px; align-self:flex-start;">use just “Kunal”</button>
+      </div>
+
+      <div class="step">
+        <span class="step__no">2</span>
+        <span>your display currency</span>
+      </div>
+      <p class="note" style="margin: 0 0 var(--space-2);">
+        we'll show every balance in this currency, no matter what your
+        friends entered it in. you can change this anytime.
+      </p>
+      <div class="currency-grid">
+        <button class="currency-chip currency-chip--active">
+          <span class="currency-chip__sym">$</span>
+          <span>USD<br/><small class="caption" style="font-style:normal;">US Dollar</small></span>
+        </button>
+        <button class="currency-chip">
+          <span class="currency-chip__sym">₹</span>
+          <span>INR<br/><small class="caption" style="font-style:normal;">Indian Rupee</small></span>
+        </button>
+        <button class="currency-chip">
+          <span class="currency-chip__sym">€</span>
+          <span>EUR<br/><small class="caption" style="font-style:normal;">Euro</small></span>
+        </button>
+        <button class="currency-chip">
+          <span class="currency-chip__sym">£</span>
+          <span>GBP<br/><small class="caption" style="font-style:normal;">Pound</small></span>
+        </button>
+        <button class="currency-chip">
+          <span class="currency-chip__sym">د.إ</span>
+          <span>AED<br/><small class="caption" style="font-style:normal;">Dirham</small></span>
+        </button>
+        <button class="currency-chip">
+          <span class="currency-chip__sym">¥</span>
+          <span>JPY<br/><small class="caption" style="font-style:normal;">Yen</small></span>
+        </button>
+      </div>
+      <button class="ghost-link" type="button" style="margin-top:8px;">see all 30+ currencies →</button>
+
+      <div class="submit-row">
+        <span class="note">
+          you can change either of these later in <em>you → settings</em>.
+        </span>
+        <button class="seal" type="button">open the diary</button>
+      </div>
+
+      <svg class="seal-watermark" width="200" height="200" aria-hidden="true">
+        <use href="flourishes.svg#bmhd-seal"/>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hisaab — Goa Trip 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500;600;700&display=swap"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <link rel="stylesheet" href="base.css"/>
+  <style>
+    .group-head {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+    .group-head__title { margin: 0; }
+    .group-head__sub {
+      font-family: var(--font-script);
+      color: var(--color-ink-faded);
+      font-size: var(--type-lg);
+      margin: 2px 0 0;
+    }
+    .members {
+      display: flex;
+      align-items: center;
+      margin-top: var(--space-2);
+    }
+    .members .monogram { margin-left: -8px; box-shadow: -2px 0 0 var(--color-paper); }
+    .members .monogram:first-child { margin-left: 0; }
+
+    /* ── Simplified-debt block ── */
+    .debt {
+      margin: var(--space-3) 0 var(--space-4);
+      padding: var(--space-5);
+      background: var(--color-paper);
+      border: 1px solid var(--color-paper-edge);
+      border-radius: var(--radius-md);
+      position: relative;
+      box-shadow: var(--shadow-page);
+    }
+    .debt__title {
+      font-family: var(--font-script);
+      font-size: var(--type-lg);
+      color: var(--color-ink-faded);
+      margin: 0 0 var(--space-3);
+      display: flex; align-items: baseline; gap: var(--space-2);
+    }
+    .debt__title small {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--type-2xs);
+      color: var(--color-ink-faded);
+      letter-spacing: 0.04em;
+    }
+    .debt__row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-2) 0;
+    }
+    .debt__row + .debt__row { border-top: 1px dashed var(--color-line-strong); }
+    .debt__line {
+      display: inline-flex; align-items: center; gap: var(--space-3);
+      font-family: var(--font-serif);
+      font-size: var(--type-lg);
+      color: var(--color-ink);
+    }
+    .debt__line svg { width: 56px; height: 18px; color: var(--color-ink-faded); }
+    .debt__amount {
+      font-family: var(--font-serif);
+      font-feature-settings: var(--feature-money);
+      font-size: var(--type-lg);
+      color: var(--color-pen-red);
+      text-align: right;
+    }
+    .debt__amount--credit { color: var(--color-pen-blue); }
+
+    /* ── Notebook expense list ── */
+    .ledger {
+      list-style: none; margin: 0; padding: 0;
+      background:
+        linear-gradient(transparent calc(56px - 1px), var(--color-line) calc(56px - 1px), var(--color-line) 56px);
+      background-size: 100% 56px;
+    }
+    .entry {
+      display: grid;
+      grid-template-columns: 56px auto 1fr auto;
+      align-items: center;
+      gap: var(--space-3);
+      padding: 0 0 0 6px;
+      min-height: 56px;
+      position: relative;
+    }
+    .entry__date {
+      font-family: var(--font-script);
+      color: var(--color-ink-faded);
+      font-size: var(--type-md);
+      line-height: 1.1;
+    }
+    .entry__date small { display: block; font-size: var(--type-xs); }
+    .entry__who {
+      display: flex; align-items: center; gap: var(--space-2);
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--color-ink-muted);
+      font-size: var(--type-sm);
+    }
+    .entry__what {
+      font-family: var(--font-serif);
+      font-size: var(--type-md);
+      color: var(--color-ink);
+    }
+    .entry__what em {
+      display: block;
+      font-style: italic;
+      font-size: var(--type-xs);
+      color: var(--color-ink-faded);
+    }
+    .entry__amount {
+      text-align: right;
+      font-family: var(--font-serif);
+      font-feature-settings: var(--feature-money);
+      font-size: var(--type-md);
+      color: var(--color-pen-blue);
+      line-height: 1.1;
+    }
+    .entry__amount small {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--type-2xs);
+      color: var(--color-ink-faded);
+    }
+    .entry--settled { opacity: 0.62; }
+    .entry--settled .entry__amount { color: var(--color-stamp-green); }
+    .entry__stamp {
+      position: absolute;
+      right: 40px; top: 50%;
+      transform: translateY(-50%) rotate(-7deg);
+      color: var(--color-stamp-green);
+      pointer-events: none;
+      opacity: 0.7;
+      mix-blend-mode: multiply;
+    }
+    .entry__stamp svg { width: 100px; height: 40px; }
+
+    @media (max-width: 480px) {
+      .entry { grid-template-columns: 44px auto 1fr auto; gap: 8px; }
+      .entry__who { display: none; }
+      .entry__stamp { right: 8px; }
+      .entry__stamp svg { width: 72px; height: 30px; }
+    }
+
+    .toolbar {
+      display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center;
+      margin: var(--space-3) 0 var(--space-4);
+    }
+    .search-pill {
+      flex: 1;
+      display: flex; align-items: center; gap: var(--space-2);
+      background: var(--color-paper);
+      border: 1px dashed var(--color-ink-faded);
+      border-radius: 999px;
+      padding: 8px 14px;
+      min-height: 40px;
+      color: var(--color-ink-faded);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--type-sm);
+    }
+    .search-pill svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; flex-shrink: 0; }
+
+    /* page-flip in */
+    main.page { animation: page-in 350ms var(--ease-paper); }
+    @keyframes page-in {
+      from { opacity: 0; transform: translateX(8px) rotateY(2deg); transform-origin: left center; }
+      to   { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="app-header">
+      <a class="ghost" href="02-groups-list.html" style="border:none; padding:6px 0;">← back to diary</a>
+      <button class="ghost" aria-label="Group settings">
+        <svg width="16" height="16" style="stroke:currentColor; fill:none; stroke-width:1.5;"><use href="flourishes.svg#settings"/></svg>
+      </button>
+    </header>
+
+    <div class="group-head">
+      <div>
+        <h1 class="group-head__title">Goa Trip 2026</h1>
+        <p class="group-head__sub">Mar 14 – Mar 21 · base in ₹</p>
+        <div class="members">
+          <span class="monogram" style="background:#E7D6B0;">K</span>
+          <span class="monogram" style="background:#DDC9A7;">A</span>
+          <span class="monogram" style="background:#E5D2AC;">R</span>
+          <span class="monogram" style="background:#D8C5A2;">D</span>
+          <span class="monogram" style="background:#E0CFB0;">N</span>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="caption" style="margin:0;">your balance</div>
+        <div class="money" style="font-size: var(--type-2xl); color: var(--color-pen-blue); line-height:1;">+ ₹ 8,450</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-pill">
+        <svg><use href="flourishes.svg#search"/></svg>
+        search entries…
+      </div>
+      <button class="ghost">all categories ▾</button>
+    </div>
+
+    <!-- Simplified debt block -->
+    <section class="debt" aria-label="Simplified debt">
+      <h3 class="debt__title">simplified <small>· five entries collapsed into three lines</small></h3>
+
+      <div class="debt__row">
+        <span class="monogram monogram--sm" style="background:#DDC9A7;">A</span>
+        <span class="debt__line">
+          Anjali <svg><use href="flourishes.svg#arrow"/></svg> you
+        </span>
+        <span class="debt__amount debt__amount--credit money">+ ₹ 3,200</span>
+      </div>
+
+      <div class="debt__row">
+        <span class="monogram monogram--sm" style="background:#E5D2AC;">R</span>
+        <span class="debt__line">
+          Rohan <svg><use href="flourishes.svg#arrow"/></svg> you
+        </span>
+        <span class="debt__amount debt__amount--credit money">+ ₹ 4,750</span>
+      </div>
+
+      <div class="debt__row">
+        <span class="monogram monogram--sm" style="background:#D8C5A2;">D</span>
+        <span class="debt__line">
+          Diya <svg><use href="flourishes.svg#arrow"/></svg> you
+        </span>
+        <span class="debt__amount debt__amount--credit money">+ ₹ 500</span>
+      </div>
+    </section>
+
+    <div class="divider"><span>recent entries</span></div>
+
+    <ul class="ledger">
+      <li class="entry">
+        <span class="entry__date">26<small>May</small></span>
+        <span class="entry__who"><span class="monogram monogram--sm" style="background:#E7D6B0;">K</span> Kunal paid</span>
+        <span class="entry__what">Beach shack dinner <em>· food · equal split, 5 ways</em></span>
+        <span class="entry__amount money">₹ 4,500<small>$ 54.20</small></span>
+      </li>
+      <li class="entry">
+        <span class="entry__date">25<small>May</small></span>
+        <span class="entry__who"><span class="monogram monogram--sm" style="background:#E5D2AC;">R</span> Rohan paid</span>
+        <span class="entry__what">Auto-rickshaw, Anjuna <em>· transport · split with K, A, D</em></span>
+        <span class="entry__amount money">₹ 800<small>$ 9.60</small></span>
+      </li>
+      <li class="entry entry--settled">
+        <span class="entry__date">24<small>May</small></span>
+        <span class="entry__who"><span class="monogram monogram--sm" style="background:#DDC9A7;">A</span> Anjali paid</span>
+        <span class="entry__what">Scooter rentals <em>· transport · equal split, 5 ways</em></span>
+        <span class="entry__amount money">₹ 2,500<small>$ 30.10</small></span>
+        <span class="entry__stamp"><svg><use href="flourishes.svg#paid-stamp"/></svg></span>
+      </li>
+      <li class="entry">
+        <span class="entry__date">23<small>May</small></span>
+        <span class="entry__who"><span class="monogram monogram--sm" style="background:#E7D6B0;">K</span> Kunal paid</span>
+        <span class="entry__what">Villa, two nights <em>· lodging · split 60/10/10/10/10</em></span>
+        <span class="entry__amount money">₹ 18,000<small>$ 216.40</small></span>
+      </li>
+      <li class="entry">
+        <span class="entry__date">22<small>May</small></span>
+        <span class="entry__who"><span class="monogram monogram--sm" style="background:#D8C5A2;">D</span> Diya paid</span>
+        <span class="entry__what">Sunset cruise tickets <em>· entertainment · split 4 ways (not Nikhil)</em></span>
+        <span class="entry__amount money">₹ 3,200<small>$ 38.50</small></span>
+      </li>
+      <li class="entry">
+        <span class="entry__date">22<small>May</small></span>
+        <span class="entry__who"><span class="monogram monogram--sm" style="background:#E0CFB0;">N</span> Nikhil paid</span>
+        <span class="entry__what">Breakfast, café Artjuna <em>· food · equal split, 5 ways</em></span>
+        <span class="entry__amount money">₹ 1,250<small>$ 15.04</small></span>
+      </li>
+    </ul>
+  </main>
+
+  <a class="fab seal seal--circle" href="04-add-expense.html" aria-label="Add expense">
+    +<span style="font-family:var(--font-serif); font-size:var(--type-xs); font-style:italic; opacity:.85;">add</span>
+  </a>
+
+  <nav class="bottom-nav" aria-label="primary">
+    <button class="bottom-nav__item bottom-nav__item--active"><svg><use href="flourishes.svg#nav-groups"/></svg>diary</button>
+    <button class="bottom-nav__item"><svg><use href="flourishes.svg#nav-friends"/></svg>friends</button>
+    <a href="04-add-expense.html" class="bottom-nav__item bottom-nav__item--add"><svg><use href="flourishes.svg#nav-add"/></svg>add</a>
+    <a href="07-insights.html" class="bottom-nav__item"><svg><use href="flourishes.svg#nav-insights"/></svg>insights</a>
+    <button class="bottom-nav__item"><svg><use href="flourishes.svg#nav-profile"/></svg>you</button>
+  </nav>
+</body>
+</html>

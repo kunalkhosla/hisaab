@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="96" viewBox="0 0 280 96" role="img" aria-label="Hisaab">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;display=swap');
+      .word { font-family: 'Caveat', cursive; font-weight: 700; fill: var(--color-ink, #2E1F12); }
+    </style>
+  </defs>
+  <!-- main wordmark -->
+  <text class="word" x="18" y="64" font-size="68">Hisaab</text>
+  <!-- underline flourish — single hand-traced sweep with a small curl -->
+  <path
+    d="M 22 80
+       C 60 86, 110 88, 158 84
+       S 220 78, 250 82
+       c 6 1, 10 3, 12 6
+       c 1 2, 0 4, -3 5
+       c -3 1, -7 -1, -8 -4"
+    fill="none"
+    stroke="var(--color-margin, #B82B2B)"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.82"
+  />
+  <!-- tiny inkblot at the end of the flourish -->
+  <circle cx="248" cy="89" r="1.4" fill="var(--color-margin, #B82B2B)" opacity="0.5"/>
+</svg>

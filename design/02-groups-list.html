@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hisaab — your accounts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Caveat:wght@500;600;700&display=swap"/>
+  <link rel="stylesheet" href="tokens.css"/>
+  <link rel="stylesheet" href="base.css"/>
+  <style>
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      margin: var(--space-4) 0 var(--space-3);
+    }
+    .summary-card {
+      background: var(--color-paper);
+      border: 1px solid var(--color-paper-edge);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      position: relative;
+    }
+    .summary-card__label {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--color-ink-faded);
+      font-size: var(--type-xs);
+      text-transform: lowercase;
+      letter-spacing: 0.04em;
+    }
+    .summary-card__amount {
+      font-family: var(--font-serif);
+      font-size: var(--type-2xl);
+      font-feature-settings: var(--feature-money);
+      margin-top: 4px;
+      line-height: 1;
+    }
+    .summary-card__amount--owed { color: var(--color-pen-blue); }
+    .summary-card__amount--owe  { color: var(--color-pen-red); }
+
+    .groups {
+      list-style: none;
+      margin: 0; padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .group-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-4) var(--space-4) var(--space-5);
+      background: var(--color-paper);
+      border: 1px solid var(--color-paper-edge);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-page);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: transform var(--dur-normal) var(--ease-paper),
+                  box-shadow var(--dur-normal) var(--ease-paper);
+      overflow: hidden;
+    }
+    .group-row:hover {
+      transform: translateY(-2px) rotate(-0.1deg);
+      box-shadow: var(--shadow-lift);
+    }
+    .group-row::after { /* corner curl */
+      content: "";
+      position: absolute;
+      top: -1px; right: -1px;
+      width: 22px; height: 22px;
+      background: linear-gradient(225deg,
+        var(--color-paper-deep) 0% 48%,
+        rgba(0,0,0,0.18) 49%,
+        transparent 50%);
+      pointer-events: none;
+      transition: transform var(--dur-normal) var(--ease-paper);
+    }
+    .group-row:hover::after { transform: scale(1.3); }
+
+    .group-row__name {
+      font-family: var(--font-serif);
+      font-size: var(--type-lg);
+      color: var(--color-ink);
+      line-height: 1.2;
+    }
+    .group-row__meta {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--type-xs);
+      color: var(--color-ink-faded);
+      margin-top: 2px;
+    }
+    .group-row__amount {
+      text-align: right;
+      font-family: var(--font-serif);
+      font-feature-settings: var(--feature-money);
+      font-size: var(--type-xl);
+      line-height: 1;
+    }
+    .group-row__sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--type-2xs);
+      color: var(--color-ink-faded);
+      text-align: right;
+      margin-top: 4px;
+    }
+    .amt-owed { color: var(--color-pen-blue); }
+    .amt-owe  { color: var(--color-pen-red); }
+    .amt-settled { color: var(--color-stamp-green); }
+
+    .add-cta {
+      margin-top: var(--space-6);
+      display: flex; justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="app-header">
+      <div class="app-header__brand">
+        <img src="wordmark.svg" alt="Hisaab" class="wordmark"/>
+      </div>
+      <button class="ghost" aria-label="Search">
+        <svg width="16" height="16" style="stroke:currentColor; fill:none; stroke-width:1.5;"><use href="flourishes.svg#search"/></svg>
+        search
+      </button>
+    </header>
+
+    <h1 style="margin-bottom:2px;">your diary</h1>
+    <p class="app-header__date" style="margin:0 0 var(--space-2);">Wednesday · 27 May</p>
+
+    <section class="summary">
+      <div class="summary-card">
+        <div class="summary-card__label">you are owed</div>
+        <div class="summary-card__amount money summary-card__amount--owed">$ 1,284.50</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card__label">you owe</div>
+        <div class="summary-card__amount money summary-card__amount--owe">$ 312.00</div>
+      </div>
+    </section>
+
+    <div class="divider"><span>open accounts</span></div>
+
+    <ul class="groups">
+      <li>
+        <a class="group-row" href="03-group-view.html">
+          <span class="monogram monogram--lg" style="background:#E7D6B0;">GT</span>
+          <div>
+            <div class="group-row__name">Goa Trip 2026</div>
+            <div class="group-row__meta">5 people · last entry 2 days ago</div>
+          </div>
+          <div>
+            <div class="group-row__amount amt-owed money">+ ₹ 8,450</div>
+            <div class="group-row__sub">Rohan owes you most</div>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="group-row" href="03-group-view.html">
+          <span class="monogram monogram--lg" style="background:#D9D1B8;">R</span>
+          <div>
+            <div class="group-row__name">Roommates · 12B</div>
+            <div class="group-row__meta">3 people · last entry today</div>
+          </div>
+          <div>
+            <div class="group-row__amount amt-owe money">− $ 312.00</div>
+            <div class="group-row__sub">owe Anjali</div>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="group-row" href="03-group-view.html">
+          <span class="monogram monogram--lg" style="background:#E9CFB0;">F</span>
+          <div>
+            <div class="group-row__name">Family</div>
+            <div class="group-row__meta">6 people · last entry yesterday</div>
+          </div>
+          <div>
+            <div class="group-row__amount amt-owed money">+ $ 421.50</div>
+            <div class="group-row__sub">Mummy ↝ you</div>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="group-row" href="03-group-view.html">
+          <span class="monogram monogram--lg" style="background:#DBC9A4;">LD</span>
+          <div>
+            <div class="group-row__name">London visit · Diya</div>
+            <div class="group-row__meta">2 people · last entry last week</div>
+          </div>
+          <div>
+            <div class="group-row__amount amt-owed money">+ £ 64.20</div>
+            <div class="group-row__sub">Diya ↝ you</div>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="group-row" href="03-group-view.html" style="opacity:.85;">
+          <span class="monogram monogram--lg" style="background:#D5D0B8;">DT</span>
+          <div>
+            <div class="group-row__name">Dinner Tuesdays</div>
+            <div class="group-row__meta">4 people · settled</div>
+          </div>
+          <div>
+            <div class="group-row__amount amt-settled money">— · —</div>
+            <div class="group-row__sub">all settled</div>
+          </div>
+        </a>
+      </li>
+    </ul>
+
+    <div class="add-cta">
+      <button class="ghost" type="button" style="border-color:var(--color-margin); color:var(--color-margin);">
+        + start a new account
+      </button>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="primary">
+    <button class="bottom-nav__item bottom-nav__item--active"><svg><use href="flourishes.svg#nav-groups"/></svg>diary</button>
+    <button class="bottom-nav__item"><svg><use href="flourishes.svg#nav-friends"/></svg>friends</button>
+    <button class="bottom-nav__item bottom-nav__item--add"><svg><use href="flourishes.svg#nav-add"/></svg>add</button>
+    <button class="bottom-nav__item"><svg><use href="flourishes.svg#nav-insights"/></svg>insights</button>
+    <button class="bottom-nav__item"><svg><use href="flourishes.svg#nav-profile"/></svg>you</button>
+  </nav>
+</body>
+</html>

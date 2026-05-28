@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sprite sheet of reusable diary decorations.
+  Use via <use href="flourishes.svg#id"/> or via url('flourishes.svg#id') in CSS.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+
+  <!-- ── Section-divider squiggle ────────────────────────────────── -->
+  <symbol id="squiggle" viewBox="0 0 240 12" preserveAspectRatio="none">
+    <path
+      d="M 2 6
+         q 10 -6 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 18 0"
+      fill="none" stroke="currentColor" stroke-width="1.4"
+      stroke-linecap="round" opacity="0.85"/>
+  </symbol>
+
+  <!-- ── Hand-drawn rightward arrow ↝ (decorative) ─────────────────── -->
+  <symbol id="arrow" viewBox="0 0 80 24">
+    <path
+      d="M 4 14
+         C 20 4, 40 22, 60 12
+         C 64 10, 68 8, 72 8"
+      fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- arrowhead -->
+    <path d="M 66 4 L 74 8 L 68 14" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
+  <!-- ── Wax-seal stamp outline ─────────────────────────────────── -->
+  <symbol id="wax-seal" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="28" fill="currentColor" opacity="0.96"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#F5E9CC" stroke-width="1"
+            stroke-dasharray="2 3" opacity="0.6"/>
+  </symbol>
+
+  <!-- ── PAID rubber stamp ───────────────────────────────────────── -->
+  <symbol id="paid-stamp" viewBox="0 0 140 56">
+    <g transform="rotate(-6 70 28)">
+      <rect x="3" y="3" width="134" height="50" rx="3" fill="none"
+            stroke="currentColor" stroke-width="2.4" opacity="0.7"/>
+      <rect x="8" y="8" width="124" height="40" rx="2" fill="none"
+            stroke="currentColor" stroke-width="1.2" opacity="0.45"/>
+      <text x="70" y="38" text-anchor="middle"
+            font-family="Crimson Pro, Georgia, serif"
+            font-weight="700" font-size="28"
+            letter-spacing="6"
+            fill="currentColor" opacity="0.85">PAID</text>
+    </g>
+  </symbol>
+
+  <!-- ── Page-corner curl ───────────────────────────────────────── -->
+  <symbol id="corner-curl" viewBox="0 0 32 32">
+    <path d="M 0 0 L 32 0 L 32 32 Z" fill="currentColor" opacity="0.06"/>
+    <path d="M 32 32 L 12 32 L 32 12 Z" fill="currentColor" opacity="0.14"/>
+    <path d="M 12 32 Q 22 22 32 12" fill="none" stroke="currentColor"
+          stroke-width="0.5" opacity="0.4"/>
+  </symbol>
+
+  <!-- ── Inkwell + nib (favicon source) ──────────────────────────── -->
+  <symbol id="inkwell-nib" viewBox="0 0 64 64">
+    <!-- inkwell body -->
+    <path d="M 14 36 L 14 50 Q 14 56 20 56 L 44 56 Q 50 56 50 50 L 50 36 Z"
+          fill="currentColor" opacity="0.78"/>
+    <ellipse cx="32" cy="36" rx="18" ry="3.5" fill="currentColor"/>
+    <!-- ink surface -->
+    <ellipse cx="32" cy="36" rx="14" ry="2.4" fill="#1F3A5F" opacity="0.9"/>
+    <!-- nib -->
+    <path d="M 32 8 L 28 32 L 36 32 Z" fill="currentColor"/>
+    <path d="M 32 14 L 32 30" stroke="#1F3A5F" stroke-width="1.2" opacity="0.7"/>
+    <circle cx="32" cy="22" r="1.4" fill="#F5E9CC"/>
+    <!-- single ink drop -->
+    <ellipse cx="40" cy="38" rx="1.6" ry="2.2" fill="#1F3A5F" opacity="0.8"/>
+  </symbol>
+
+  <!-- ── BMHD monogrammed seal (easter-egg origin nod) ──────────── -->
+  <symbol id="bmhd-seal" viewBox="0 0 72 72">
+    <circle cx="36" cy="36" r="32" fill="none" stroke="currentColor"
+            stroke-width="1.5" opacity="0.85"/>
+    <circle cx="36" cy="36" r="27" fill="none" stroke="currentColor"
+            stroke-width="0.8" stroke-dasharray="1.5 2" opacity="0.6"/>
+    <text x="36" y="32" text-anchor="middle"
+          font-family="Caveat, cursive" font-weight="700" font-size="20"
+          fill="currentColor">B M</text>
+    <text x="36" y="50" text-anchor="middle"
+          font-family="Caveat, cursive" font-weight="700" font-size="20"
+          fill="currentColor">H D</text>
+  </symbol>
+
+  <!-- ── Category icons (hand-drawn line set) ────────────────────── -->
+  <symbol id="cat-food" viewBox="0 0 24 24">
+    <path d="M 4 8 C 4 6, 6 5, 8 5 H 16 C 18 5, 20 6, 20 8 V 10 H 4 Z"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 5 10 V 16 Q 5 19 8 19 H 16 Q 19 19 19 16 V 10"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- steam -->
+    <path d="M 9 3 q 1 1 0 2 M 12 2.5 q 1 1 0 2 M 15 3 q 1 1 0 2"
+          fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cat-transport" viewBox="0 0 24 24">
+    <!-- auto-rickshaw silhouette (Indian context) -->
+    <path d="M 3 16 L 4 11 Q 5 8 8 8 H 14 Q 17 8 18 11 L 21 14 V 16"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="3" y1="16" x2="21" y2="16" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="7" cy="17.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="17" cy="17.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="10" y1="8" x2="10" y2="14" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
+  </symbol>
+  <symbol id="cat-lodging" viewBox="0 0 24 24">
+    <path d="M 4 11 L 12 4 L 20 11 V 20 H 4 Z"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 10 20 V 14 H 14 V 20"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="cat-utilities" viewBox="0 0 24 24">
+    <!-- lightbulb -->
+    <path d="M 12 3 Q 7 3 7 9 Q 7 12 10 14 V 16 H 14 V 14 Q 17 12 17 9 Q 17 3 12 3 Z"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="10" y1="18" x2="14" y2="18" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="11" y1="20" x2="13" y2="20" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="cat-entertainment" viewBox="0 0 24 24">
+    <!-- ticket -->
+    <path d="M 3 8 Q 5 8 5 10 V 14 Q 3 14 3 16 V 18 H 21 V 16 Q 19 16 19 14 V 10 Q 21 10 21 8 V 6 H 3 Z"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="12" y1="6" x2="12" y2="18" stroke="currentColor" stroke-width="1.2"
+          stroke-dasharray="1.5 2"/>
+  </symbol>
+  <symbol id="cat-other" viewBox="0 0 24 24">
+    <!-- folded slip -->
+    <path d="M 6 4 H 16 L 20 8 V 20 H 6 Z" fill="none"
+          stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M 16 4 V 8 H 20" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="9" y1="13" x2="17" y2="13" stroke="currentColor" stroke-width="1.2"/>
+    <line x1="9" y1="16" x2="14" y2="16" stroke="currentColor" stroke-width="1.2"/>
+  </symbol>
+
+  <!-- ── Bottom-nav icons ────────────────────────────────────────── -->
+  <symbol id="nav-groups" viewBox="0 0 24 24">
+    <path d="M 4 5 H 18 V 20 L 16 18 L 14 20 L 12 18 L 10 20 L 8 18 L 6 20 L 4 18 Z"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="7" y1="9" x2="15" y2="9" stroke="currentColor" stroke-width="1.2"/>
+    <line x1="7" y1="12" x2="13" y2="12" stroke="currentColor" stroke-width="1.2"/>
+  </symbol>
+  <symbol id="nav-friends" viewBox="0 0 24 24">
+    <circle cx="9" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="17" cy="11" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M 3 20 Q 3 14 9 14 Q 15 14 15 20"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 16 20 Q 16 16 21 16"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="nav-add" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    <line x1="12" y1="7" x2="12" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="7" y1="12" x2="17" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="nav-insights" viewBox="0 0 24 24">
+    <path d="M 4 18 L 9 11 L 13 14 L 20 5"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="3" y1="20" x2="21" y2="20" stroke="currentColor" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="nav-profile" viewBox="0 0 24 24">
+    <circle cx="12" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M 4 20 Q 4 13 12 13 Q 20 13 20 20"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- ── Misc UI icons ──────────────────────────────────────────── -->
+  <symbol id="search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="16" y1="16" x2="20" y2="20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="settings" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M 12 4 V 6 M 12 18 V 20 M 4 12 H 6 M 18 12 H 20 M 6.5 6.5 L 8 8 M 16 16 L 17.5 17.5 M 17.5 6.5 L 16 8 M 8 16 L 6.5 17.5"
+          stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+
+  <!-- ── An open diary illustration for empty state ─────────────── -->
+  <symbol id="empty-diary" viewBox="0 0 240 180">
+    <!-- spine + shadow -->
+    <ellipse cx="120" cy="170" rx="100" ry="5" fill="currentColor" opacity="0.10"/>
+    <!-- left page -->
+    <path d="M 30 40 Q 30 30 40 28 L 118 22 Q 120 22 120 25 L 120 158 Q 120 162 116 162 L 40 168 Q 30 168 30 158 Z"
+          fill="#F4E9D0" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- right page -->
+    <path d="M 210 40 Q 210 30 200 28 L 122 22 Q 120 22 120 25 L 120 158 Q 120 162 124 162 L 200 168 Q 210 168 210 158 Z"
+          fill="#F4E9D0" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- center spine -->
+    <line x1="120" y1="22" x2="120" y2="162" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+    <!-- vermilion margin on each page -->
+    <line x1="48" y1="36" x2="48" y2="158" stroke="#B82B2B" stroke-width="0.8" opacity="0.5"/>
+    <line x1="192" y1="36" x2="192" y2="158" stroke="#B82B2B" stroke-width="0.8" opacity="0.5"/>
+    <!-- faint rule lines (left page) -->
+    <g opacity="0.18" stroke="currentColor" stroke-width="0.6">
+      <line x1="55" y1="58" x2="115" y2="56"/>
+      <line x1="55" y1="74" x2="115" y2="72"/>
+      <line x1="55" y1="90" x2="115" y2="88"/>
+      <line x1="55" y1="106" x2="115" y2="104"/>
+      <line x1="55" y1="122" x2="115" y2="120"/>
+    </g>
+    <!-- faint rule lines (right page) -->
+    <g opacity="0.18" stroke="currentColor" stroke-width="0.6">
+      <line x1="125" y1="56" x2="185" y2="58"/>
+      <line x1="125" y1="72" x2="185" y2="74"/>
+      <line x1="125" y1="88" x2="185" y2="90"/>
+      <line x1="125" y1="104" x2="185" y2="106"/>
+      <line x1="125" y1="120" x2="185" y2="122"/>
+    </g>
+    <!-- a single small note left on the left page -->
+    <text x="62" y="50" font-family="Caveat, cursive" font-size="14" fill="currentColor" opacity="0.45">~</text>
+  </symbol>
+
+</svg>

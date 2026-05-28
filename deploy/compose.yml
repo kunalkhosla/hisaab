@@ -1,0 +1,60 @@
+# ── Hisaab production compose ─────────────────────────────────
+# Generic single-host setup. Drop into /docker/hisaab/ on a VM that
+# already runs Traefik (or replace the labels with whatever proxy
+# you prefer).
+
+name: hisaab
+
+services:
+  hisaab:
+    image: ghcr.io/<your-fork>/hisaab:latest
+    container_name: hisaab
+    restart: unless-stopped
+    expose:
+      - "3000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://hisaab:${POSTGRES_PASSWORD}@hisaab-postgres:5432/hisaab?schema=public
+      NODE_ENV: production
+      # AUTH_URL is sourced from .env (see deploy/.env.example).
+    depends_on:
+      hisaab-postgres:
+        condition: service_healthy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.hisaab.rule=Host(`your-host.example.com`)"
+      - "traefik.http.routers.hisaab.entrypoints=websecure"
+      - "traefik.http.routers.hisaab.tls=true"
+      - "traefik.http.routers.hisaab.tls.certresolver=letsencrypt"
+      - "traefik.http.services.hisaab.loadbalancer.server.port=3000"
+    healthcheck:
+      # /api/health is whitelisted in auth.config.ts; Traefik filters
+      # unhealthy containers, so this needs to return 200 unauthenticated.
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  hisaab-postgres:
+    image: postgres:16-alpine
+    container_name: hisaab-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hisaab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: hisaab
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    labels:
+      - "traefik.enable=false"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hisaab"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # FX-rate updater is a system cron on zeno for V1 (entry written
+  # alongside this compose: hourly `docker compose exec hisaab node scripts/update-fx-rates.js`).
+  # Avoids needing tsx in the runtime image. See deploy/README.md.
